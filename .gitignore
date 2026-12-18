@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+build/
+local/
+.env*
+*.blend1
+unity/Library/
+unity/Logs/
+unity/Temp/
+unity/UserSettings/

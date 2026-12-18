@@ -1,0 +1,115 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Alba",
+        "grade": "verde",
+        "source": "Plano ficticio A",
+        "width": 28,
+        "type": "run"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -70.6109625825,
+            -33.4247646057
+          ],
+          [
+            -70.6109787406,
+            -33.4256391756
+          ],
+          [
+            -70.6112071965,
+            -33.4269438678
+          ],
+          [
+            -70.6115132629,
+            -33.4283738074
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Brisa",
+        "grade": "azul",
+        "source": "Plano ficticio B",
+        "width": 22,
+        "type": "run"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -70.6102851814,
+            -33.4247734036
+          ],
+          [
+            -70.6103031644,
+            -33.4257471518
+          ],
+          [
+            -70.6099901472,
+            -33.4268514545
+          ],
+          [
+            -70.6097180373,
+            -33.4284241794
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sol",
+        "kind": "chairlift",
+        "exit": "Alba",
+        "speed": 6.0,
+        "source": "Plano ficticio Sol",
+        "type": "lift"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -70.610760564,
+            -33.4283835869
+          ],
+          [
+            -70.6106937726,
+            -33.4247680974
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Viento",
+        "kind": "tbar",
+        "exit": "Brisa",
+        "speed": 7.0,
+        "source": "Plano ficticio Viento",
+        "type": "lift"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -70.6093846988,
+            -33.4284285061
+          ],
+          [
+            -70.610059381,
+            -33.4247763354
+          ]
+        ]
+      }
+    }
+  ]
+}

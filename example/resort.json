@@ -1,0 +1,23 @@
+{
+  "map": {"id":"cerro-luz","name":"Cerro Luz","author":"Map Lab","version":"0.5","mod_version":"1.0"},
+  "dem": "relieve.tif",
+  "crs": "EPSG:32719",
+  "origin": [350000, 6300000],
+  "side_m": 512,
+  "resolution": 513,
+  "cut_m": 0.6,
+  "powder_m": 0.75,
+  "blend_m": 5,
+  "grades": {
+    "verde":{"color":"#00875a","symbol":"circle"},
+    "azul":{"color":"#0067b8","symbol":"square"}
+  },
+  "runs": [
+    {"name":"Alba","grade":"verde","source":"Plano ficticio A","width":28,"xz":[[228,462],[228,365],[209,220],[183,61]]},
+    {"name":"Brisa","grade":"azul","source":"Plano ficticio B","width":22,"xz":[[291,462],[291,354],[322,232],[350,58]]}
+  ],
+  "lifts": [
+    {"name":"Sol","kind":"chairlift","base":[253,61],"top":[253,462],"exit":"Alba","speed":6.0},
+    {"name":"Viento","kind":"tbar","base":[381,58],"top":[312,462],"exit":"Brisa","speed":7.0}
+  ]
+}

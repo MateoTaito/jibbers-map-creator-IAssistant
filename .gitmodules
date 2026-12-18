@@ -1,0 +1,3 @@
+[submodule "unity/Packages/fun.jibbers.map-tools"]
+	path = unity/Packages/fun.jibbers.map-tools
+	url = https://github.com/jibbers-ski/Map-Tools.git
