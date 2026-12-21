@@ -1,6 +1,50 @@
 {
-  "map": {"id":"cerro-luz","name":"Cerro Luz","author":"Map Lab","version":"0.5","mod_version":"1.0"},
+  "map": {"id":"cerro-luz","name":"Cerro Luz","author":"Map Lab","version":"0.5","mod_version":"1.1"},
   "dem": "relieve.tif",
+  "horizon": {
+    "dem": "horizonte.tif",
+    "extent_m": 5000,
+    "near_rings_m": [0, 6, 18, 42, 85],
+    "step_m": 145,
+    "blend_m": 120,
+    "snow_distance_m": 90,
+    "palette": [[94, 84, 76], [248, 247, 244]],
+    "texture_repeat": 16,
+    "skirt_m": 16,
+    "walls": true,
+    "wall_thickness_m": 2,
+    "wall_height_m": 3000
+  },
+  "off_piste": {
+    "seed": 1729,
+    "wavelengths_m": [24, 9, 4],
+    "amplitudes_m": [0.55, 0.28, 0.10],
+    "lift_clearance_m": 10,
+    "edge_in_m": 10,
+    "edge_fade_m": 18,
+    "rock": {
+      "enabled": true,
+      "seed": 1746,
+      "degrees": [39, 49],
+      "blocks": 36,
+      "block_spacing_m": [12, 15],
+      "block_margin_m": 3.5,
+      "shapes": 12,
+      "size_m": [[1.0, 1.2, 1.0], [2.8, 3.2, 2.6]],
+      "embed_m": 0.35
+    }
+  },
+  "barriers": {
+    "heights": {"wood": 2.44, "net": 1.45, "metal": 1.75, "blue": 4.2, "gate": 1.25},
+    "margin_m": {"wood": 6, "net": 6, "blue": 11, "metal": 6},
+    "guides": [
+      {"name": "Alba oeste", "kind": "blue", "coords": [[198, 470], [185, 300], [165, 48]]},
+      {"name": "Brisa este", "kind": "blue", "coords": [[315, 470], [348, 300], [378, 48]]},
+      {"name": "Alba este", "kind": "wood", "coords": [[246, 458], [232, 300], [198, 62]]},
+      {"name": "Brisa oeste", "kind": "wood", "coords": [[275, 458], [305, 300], [329, 62]]}
+    ],
+    "stations": {"gates": true, "cabins": true}
+  },
   "crs": "EPSG:32719",
   "origin": [350000, 6300000],
   "side_m": 512,
@@ -9,15 +53,17 @@
   "powder_m": 0.75,
   "blend_m": 5,
   "grades": {
-    "verde":{"color":"#00875a","symbol":"circle"},
-    "azul":{"color":"#0067b8","symbol":"square"}
+    "verde": {"color": "#00875a", "symbol": "circle"},
+    "azul": {"color": "#0067b8", "symbol": "square"}
   },
   "runs": [
-    {"name":"Alba","grade":"verde","source":"Plano ficticio A","width":28,"xz":[[228,462],[228,365],[209,220],[183,61]]},
-    {"name":"Brisa","grade":"azul","source":"Plano ficticio B","width":22,"xz":[[291,462],[291,354],[322,232],[350,58]]}
+    {"name": "Alba", "grade": "verde", "source": "Plano ficticio A", "width": 28, "xz": [[228, 462], [228, 365], [209, 220], [183, 61]]},
+    {"name": "Brisa", "grade": "azul", "source": "Plano ficticio B", "width": 22, "xz": [[291, 462], [291, 354], [322, 232], [350, 58]]}
   ],
   "lifts": [
-    {"name":"Sol","kind":"chairlift","base":[253,61],"top":[253,462],"exit":"Alba","speed":6.0},
-    {"name":"Viento","kind":"tbar","base":[381,58],"top":[312,462],"exit":"Brisa","speed":7.0}
+    {"name": "Sol", "kind": "chairlift", "base": [253, 61], "top": [253, 462], "exit": "Alba", "speed": 6.0,
+      "masts_m": [40, 80, 120, 160, 200, 240, 280, 320, 360]},
+    {"name": "Viento", "kind": "tbar", "base": [381, 58], "top": [312, 462], "exit": "Brisa", "speed": 7.0,
+      "masts_m": [45, 90, 135, 180, 225, 270, 315, 360]}
   ]
 }

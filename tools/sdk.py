@@ -34,6 +34,7 @@ class Terrain:
     def __init__(self, heights, extent):
         self.h = heights
         self.xmin, xmax, self.zmin, zmax = extent
+        self.xmax, self.zmax = xmax, zmax
         self.bounds = box(self.xmin, self.zmin, xmax, zmax)
         self.dx = (xmax - self.xmin) / (heights.shape[1] - 1)
         self.dz = (zmax - self.zmin) / (heights.shape[0] - 1)
@@ -280,7 +281,9 @@ def make_map(
             first["position-y"] + 60,
             first["position-z"] - 20,
         ),
-        "allow-background-mountains": True,
+        "allow-background-mountains": bool(
+            cfg.get("allow_background_mountains", "horizon" not in cfg)
+        ),
         "override-time": False,
         "day-time": 0.0,
         "sun-angle": 0.0,

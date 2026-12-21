@@ -6,11 +6,11 @@ El proyecto adapta el proceso de [Valle Nevado](https://github.com/MateoTaito/ji
 
 ## Cerro Luz
 
-[Descargar el mapa](https://raw.githubusercontent.com/MateoTaito/jibbers-map-creator-IAssistant/main/example/map/cerro-luz.jbrmap) · [Configuración](example/resort.json) · [Trazados](example/routes.geojson) · [Relieve](example/relieve.tif) · [Mediciones](example/map/report.json)
+[Descargar el mapa](https://raw.githubusercontent.com/MateoTaito/jibbers-map-creator-IAssistant/main/example/map/cerro-luz.jbrmap) · [Configuración](example/resort.json) · [Trazados](example/routes.geojson) · [Relieve](example/relieve.tif) · [Contexto regional](example/horizonte.tif) · [Mediciones](example/map/report.json)
 
-<img src="example/map/preview.png" width="540" alt="Plano de Cerro Luz: Alba en verde y Brisa en azul, con los remontes en negro">
+<img src="example/map/preview.png" width="540" alt="Plano de Cerro Luz: Alba en verde y Brisa en azul, con los remontes, las barreras y las rocas">
 
-Centro ficticio de 512 × 512 m. Desde la telesilla Sol se sale a Alba; el arrastre en T Viento da acceso a Brisa. Las dos pistas tienen carteles de doble cara, 160 balizas en total y nieve profunda en el exterior. La imagen es un plano del terreno generado.
+Centro ficticio de 512 × 512 m. Desde la telesilla Sol se sale a Alba; el arrastre en T Viento da acceso a Brisa. Las dos pistas tienen carteles de doble cara, 160 balizas, nieve profunda con relieve irregular, 36 bloques de roca con colisión convexa, 450 paneles de madera o malla azul, 24 paneles de acceso, dos casetas junto a las terminales de la telesilla y un horizonte regional continuo de cuatro lados con muros invisibles en el perímetro. La imagen principal es un plano del terreno generado; el [plano del horizonte](example/map/horizonte.png) muestra el contexto alrededor del sector.
 
 ## Primer mapa
 
@@ -24,6 +24,16 @@ bash setup.sh
 
 Abre `build/demo/preview.png` o copia `build/demo/cerro-luz.jbrmap` a la carpeta `Maps` de Jibbers. La preparación crea un entorno local, instala las dependencias y genera y comprueba el mapa. Para editar en Unity, usa `bash setup.sh --unity` y `bash unity-test.sh` con Unity 6 instalado.
 
+## Qué incluye el generador
+
+- **Pistas y salidas:** nivelación transversal, rebaje de pistas, nieve profunda, carteles, balizas y remontes con torres configurables.
+- **Nieve profunda con imperfecciones:** microrelieve reproducible fuera de pista, con ondas de varias escalas y roca expuesta en laderas empinadas. No toca pistas, remontes ni salidas.
+- **Rocas físicas:** la máscara de terreno muestra la roca sin nieve y los bloques usan mallas convexas con `MeshCollider` en lugar de texturas sin colisión.
+- **Barreras de contención:** vallas de madera, mallas naranjas, mallas azules altas, rejas y paneles con contacto vertical; siguen el borde real de la máscara pisada y dejan libres cruces, accesos y terminales.
+- **Estaciones equipadas:** dos alas de malla por terminal y una caseta pequeña por terminal de telesilla, colocadas sobre terreno transitable y fuera de las pistas.
+- **Horizonte expandido:** anillo regional de baja resolución con DEM propio, textura neutra de nieve y roca, unión exacta al borde R16 del terreno, falda oculta contra fisuras y cuatro muros invisibles en el límite jugable.
+- **Compatible y reproducible:** los campos nuevos son opcionales; una configuración anterior sigue generando solo lo que declare.
+
 ## Trabajar con el agente
 
 Abre [OpenCode](https://opencode.ai/docs/agents) en la raíz y selecciona **cartografo** como agente principal. Ejemplo de encargo:
@@ -36,11 +46,11 @@ Con otro asistente, proporciona [AGENTS.md](AGENTS.md) y el [perfil del agente](
 |---|---|
 | Instalar, jugar o crear un proyecto | [Manual de usuario](docs/USUARIO.md) |
 | Obtener alturas, proyectar y verificar trazados | [Relieve y cartografía](docs/DATOS.md) |
-| Nivelar pistas y construir remontes, edificios, parque y paisaje | [Construcción](docs/CONSTRUCCION.md) |
+| Nivelar pistas y construir remontes, barreras, rocas y horizonte | [Construcción](docs/CONSTRUCCION.md) |
 | Editar modelos y escenas | [Blender y Unity](docs/MODELOS.md) |
 | Repetir pruebas y consultar sus resultados | [Revisión interna](docs/REVISION-INTERNA.md) |
 
-**Alcance.** Python genera un sector cuadrado, pistas niveladas, nieve, señalización, remontes rectos y salidas. El agente y las guías cubren los trabajos de autoría adicionales, como edificios, snowpark, cordillera, rocas y enlaces complejos. Estos requieren adaptar la geometría a cada centro. La plantilla de Unity utiliza Map Tools 0.5.0.
+**Alcance.** Python genera un sector cuadrado, pistas niveladas, nieve, señalización, remontes rectos, salidas, barreras de contención, rocas físicas, horizonte y muros. El agente y las guías cubren los trabajos de autoría adicionales, como edificios, snowpark, enlaces complejos y saltos. La plantilla de Unity utiliza Map Tools 0.5.0.
 
 ## Créditos
 

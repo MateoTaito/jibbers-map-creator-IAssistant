@@ -23,6 +23,10 @@ Mantén `local/<id>/fuentes.md` con proveedor, URL, fecha de captura y descarga,
 
 El paso horizontal es `side_m/(resolution−1)`. Elige 257, 513, 1025, 2049 o 4097 muestras por lado. Para 5.500 m, 4097 da 1,34 m por vértice. Esta densidad permite esculpir; la precisión del levantamiento sigue limitada por el DEM. Para pruebas rápidas recorta el sector antes de bajar la resolución. Una grilla 4097² con varios campos Float64 requiere varios GB de RAM.
 
+### DEM regional para el horizonte
+
+El campo `horizon.dem` es un segundo GeoTIFF de mayor extensión que el del sector. Debe cubrir el cuadrado jugable más `horizon.extent_m` metros por cada lado. Puede estar en otro CRS: se transforman las coordenadas antes de muestrear. Usa la misma cota física y datum vertical que el sector; para el fondo lejano basta una resolución gruesa (30–150 m) con NoData relleno. En Cerro Luz, `example/relief.py` escribe `relieve.tif` (8 m) y `horizonte.tif` (60 m, 14,5 km) desde la misma función sintética. No hace falta que el DEM regional sea exacto dentro del sector: el anillo del horizonte toma las cotas R16 del borde jugable y mezcla hacia el DEM regional fuera de él. Si usas otra fuente para el contexto, documenta su procedencia, licencia y transformación en `local/<id>/fuentes.md`.
+
 ## Trazados confirmados
 
 En Overpass Turbo encuadra un sector pequeño y exporta GeoJSON tras ejecutar:

@@ -9,7 +9,7 @@ bash unity-test.sh
 bash unity-test.sh build/mi-centro/mi-centro.jbrmap local/mi-centro/resort.json
 ```
 
-Usa un mapa propio de confianza. La prueba copia `unity/` a `build/unity.XXXXXXXX/`, crea una escena con `MapImporter.SpawnMap`, persiste los recursos, guarda y reabre. Exporta en `export/` dentro de esa copia. La carpeta del juego queda intacta. Reserva varios GB por copia.
+Usa un mapa propio de confianza. La prueba copia `unity/` a `build/unity.XXXXXXXX/`, crea una escena con `MapImporter.SpawnMap`, persiste los recursos, guarda y reabre. Exporta en `export/` dentro de esa copia y ejecuta `check.py` sobre el archivo reexportado: conserva las barreras, las casetas, las mallas `MeshCollider` convexas de las rocas, la costura del horizonte y sus muros. La carpeta del juego queda intacta. Reserva varios GB por copia.
 
 Abre la copia indicada con Unity Hub y carga `Assets/Scenes/<id>_base.unity`. Comprueba que haya un recurso de pipeline URP asignado en Graphics y Quality antes de evaluar materiales. Guarda tu proyecto de autoría fuera de `build/` y conserva `Assets`, `Packages`, `ProjectSettings` y `.meta`. La carpeta de paquete copiada procede de un submódulo: en un repositorio nuevo vuelve a inicializarlo con el mismo commit.
 
